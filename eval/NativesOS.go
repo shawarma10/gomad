@@ -29,15 +29,18 @@ func osNatives() []nativeReg {
 			if err != nil {
 				return nil, err
 			}
-			c := exec.Command("sh", "-c", cmd)
-			err = c.Run()
-			raw := 127.0
-			if err == nil {
-				raw = 0
-			} else if ee, ok := err.(*exec.ExitError); ok {
-				raw = float64(ee.ExitCode() * 256)
+
+			parts := strings.Fields(cmd)
+			if len(parts) == 0 {
+				return value.NewNumber(0), nil
 			}
-			return value.Number{Val: raw}, nil
+
+			c := exec.Command(parts[0], parts[1:]...)
+			c.Stdin = os.Stdin
+			c.Stdout = os.Stdout
+			c.Stderr = os.Stderr
+			err = c.Run()
+			return value.NewNumber(float64(c.ProcessState.ExitCode())), err
 		}),
 		reg("exit", func(args []expr.Expr, env *value.Env) (value.Value, error) {
 			if len(args) != 1 {
