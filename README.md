@@ -4,6 +4,10 @@
 
 **An embeddable [Nomad Lisp](https://github.com/Moritisimor/nomad-lisp) interpreter for Go.**
 
+Note: This is one of my old repos from my deleted GitHub account. I managed to rescue the source code, but not the Git History.
+
+Thanks to [RobertFlexx](https://github.com/RobertFlexx) for helping develop this!
+
 ## What is this project about?
 
 At its core, gomad is simply an implementation of Nomad Lisp: a small,
