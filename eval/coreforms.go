@@ -3,8 +3,8 @@ package eval
 import (
 	"reflect"
 
-	"github.com/Moritisimor/gomad/expr"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/expr"
+	"github.com/shawarma10/gomad/value"
 )
 
 func ifImpl(args []expr.Expr, env *value.Env) (value.Value, error) {

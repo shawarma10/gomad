@@ -1,8 +1,8 @@
 package eval
 
 import (
-	"github.com/Moritisimor/gomad/expr"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/expr"
+	"github.com/shawarma10/gomad/value"
 )
 
 func GetString(e expr.Expr, env *value.Env) (string, error) {

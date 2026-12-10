@@ -5,9 +5,9 @@ import (
 	"os"
 	"runtime/debug"
 
-	"github.com/Moritisimor/gomad/internal/modes"
-	"github.com/Moritisimor/gomad/interpreter"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/internal/modes"
+	"github.com/shawarma10/gomad/interpreter"
+	"github.com/shawarma10/gomad/value"
 )
 
 const HELP = `gomad - A fast, tail-call-optimized Lisp interpreter.

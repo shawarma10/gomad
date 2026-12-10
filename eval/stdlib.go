@@ -3,10 +3,10 @@ package eval
 import (
 	"sync"
 
-	"github.com/Moritisimor/gomad/expr"
-	"github.com/Moritisimor/gomad/lexer"
-	"github.com/Moritisimor/gomad/parser"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/expr"
+	"github.com/shawarma10/gomad/lexer"
+	"github.com/shawarma10/gomad/parser"
+	"github.com/shawarma10/gomad/value"
 )
 
 var STDLIB_SRC = []string{

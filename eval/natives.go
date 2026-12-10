@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Moritisimor/gomad/expr"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/expr"
+	"github.com/shawarma10/gomad/value"
 )
 
 func RegisterNatives(env *value.Env) {
@@ -54,7 +54,7 @@ func coreNatives() []nativeReg {
 
 			tryExpr := args[0]
 			handler := args[1]
-			
+
 			evaluated, err := Eval(tryExpr, env)
 			if err != nil {
 				lambda, lambdaErr := GetLambda(handler, env)

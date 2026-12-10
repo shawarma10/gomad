@@ -1,21 +1,20 @@
 package modes
 
 import (
-	"fmt"
 	"io"
 	"os"
 
-	"github.com/Moritisimor/EpsilonFetch/pkg/color"
-	"github.com/Moritisimor/gomad/interpreter"
-	"github.com/Moritisimor/gomad/value"
 	"github.com/chzyer/readline"
+	"github.com/fatih/color"
+	"github.com/shawarma10/gomad/interpreter"
+	"github.com/shawarma10/gomad/value"
 )
 
 func Repl(interp *interpreter.Interpreter, prompt string) {
-	color.PrintGreenln("Welcome to the Gomad REPL!")
+	color.Green("Welcome to the Gomad REPL!")
 	editor, err := readline.New(prompt)
 	if err != nil {
-		color.PrintRedln(fmt.Sprintf("Error while setting up readline: %s\n", err.Error()))
+		color.Red("Error while setting up readline: %s", err.Error())
 		os.Exit(1)
 	}
 
@@ -26,10 +25,10 @@ func Repl(interp *interpreter.Interpreter, prompt string) {
 				continue
 			}
 			if err == io.EOF {
-				color.PrintBlueln("Bye")
+				color.Blue("Bye")
 				return
 			}
-			color.PrintRedln(fmt.Sprintf("Error while reading with readline: %s\n", err.Error()))
+			color.Red("Error while reading with readline: %s", err.Error())
 			os.Exit(1)
 		}
 
@@ -39,12 +38,11 @@ func Repl(interp *interpreter.Interpreter, prompt string) {
 				os.Exit(ve.Code)
 				return
 			}
-			color.PrintRedln(reportError(err))
+			color.Red(reportError(err))
 			continue
 		}
 
-		color.PrintCyan("Evaluates to: ")
-		color.PrintGreenln(evaluated.String())
+		color.Cyan("Evaluates to: %s", evaluated.String())
 	}
 }
 

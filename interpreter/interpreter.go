@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/Moritisimor/gomad/eval"
-	"github.com/Moritisimor/gomad/expr"
-	"github.com/Moritisimor/gomad/lexer"
-	"github.com/Moritisimor/gomad/parser"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/eval"
+	"github.com/shawarma10/gomad/expr"
+	"github.com/shawarma10/gomad/lexer"
+	"github.com/shawarma10/gomad/parser"
+	"github.com/shawarma10/gomad/value"
 )
 
 type Interpreter struct {
@@ -51,7 +51,7 @@ func NewNoStdlib(args ...string) *Interpreter {
 	return &Interpreter{Env: env}
 }
 
-// NewNoSrcPrelude creates a new interpreter that's missing the part of 
+// NewNoSrcPrelude creates a new interpreter that's missing the part of
 // the prelude which is written in gomad itself.
 func NewNoSrcPrelude(args ...string) *Interpreter { return NewNoStdlib(args...) }
 

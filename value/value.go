@@ -8,7 +8,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/Moritisimor/gomad/expr"
+	"github.com/shawarma10/gomad/expr"
 )
 
 type Value interface {

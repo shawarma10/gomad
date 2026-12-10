@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/Moritisimor/gomad/expr"
-	"github.com/Moritisimor/gomad/lexer"
+	"github.com/shawarma10/gomad/expr"
+	"github.com/shawarma10/gomad/lexer"
 )
 
 type Parser struct {

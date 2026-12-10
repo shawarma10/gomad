@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/Moritisimor/gomad/interpreter"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/interpreter"
+	"github.com/shawarma10/gomad/value"
 )
 
 func eval(t *testing.T, source string) value.Value {

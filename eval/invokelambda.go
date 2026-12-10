@@ -3,14 +3,14 @@ package eval
 import (
 	"fmt"
 
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/value"
 )
 
-func InvokeLambda(lambda value.Lambda, args... value.Value) (value.Value, error) {
+func InvokeLambda(lambda value.Lambda, args ...value.Value) (value.Value, error) {
 	expected, actual := len(lambda.Params), len(args)
 	if expected != actual {
 		return value.NewUnit(), fmt.Errorf(
-			"Lambda invoked with wrong amount of arguments. Expected: %d, got: %d", 
+			"Lambda invoked with wrong amount of arguments. Expected: %d, got: %d",
 			expected, actual,
 		)
 	}
