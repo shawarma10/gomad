@@ -2,7 +2,7 @@
 
 <img src="./assets/gomad.svg" alt="gomad logo" width="290">
 
-**An embeddable [Nomad Lisp](https://github.com/Moritisimor/nomad-lisp) interpreter for Go.**
+**An embeddable [Nomad Lisp](https://github.com/shawarma10/nomad-lisp) interpreter for Go.**
 
 Note: This is one of my old repos from my deleted GitHub account. I managed to rescue the source code, but not the Git History.
 
@@ -26,7 +26,7 @@ includes a REPL, expression evaluation, and script files, so the same code can
 be tried interactively before it is embedded in an application.
 
 This project follows the behavior of the original
-[nomad-lisp](https://github.com/Moritisimor/nomad-lisp) closely while fixing a
+[nomad-lisp](https://github.com/shawarma10/nomad-lisp) closely while fixing a
 handful of rough edges around parsing, Unicode, error handling, and deep
 recursion. It is also kept in step with
 [romad](https://github.com/robertflexx/romad), the Rust implementation. If you
@@ -67,7 +67,7 @@ list.
 Add gomad to your project:
 
 ```bash
-go get github.com/Moritisimor/gomad
+go get github.com/shawarma10/gomad
 ```
 
 Creating an interpreter and evaluating source code only takes a few lines:
@@ -78,7 +78,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/Moritisimor/gomad/interpreter"
+	"github.com/shawarma10/gomad/interpreter"
 )
 
 func main() {
@@ -109,10 +109,10 @@ package main
 import (
 	"fmt"
 
-	"github.com/Moritisimor/gomad/eval"
-	"github.com/Moritisimor/gomad/expr"
-	"github.com/Moritisimor/gomad/interpreter"
-	"github.com/Moritisimor/gomad/value"
+	"github.com/shawarma10/gomad/eval"
+	"github.com/shawarma10/gomad/expr"
+	"github.com/shawarma10/gomad/interpreter"
+	"github.com/shawarma10/gomad/value"
 )
 
 func main() {
