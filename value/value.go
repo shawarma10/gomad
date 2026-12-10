@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"reflect"
+	"sort"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -148,8 +149,31 @@ func NewRecord(initial ...map[string]Value) *Record {
 	return &Record{Val: fields}
 }
 
-func (r *Record) v()             {}
-func (r *Record) String() string { return "<RECORD>" }
+func (r *Record) v() {}
+
+func (r *Record) String() string {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+
+	keys := make([]string, 0, len(r.Val))
+	for key := range r.Val {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+
+	var b strings.Builder
+	b.WriteByte('{')
+	for _, key := range keys {
+		b.WriteString(key)
+		b.WriteString(": ")
+		b.WriteString(r.Val[key].String())
+		if key != keys[len(keys)-1] {
+			b.WriteString(", ")
+		}
+	}
+	b.WriteByte('}')
+	return b.String()
+}
 
 func (r *Record) GetField(name string) (Value, bool) {
 	r.mu.RLock()
